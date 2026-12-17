@@ -25,6 +25,8 @@ export interface Landmark {
 export interface SchoolExtra {
   established?: number;
   totalTeachers?: number;
+  // Class-wise boys and girls on roll, grouped by level (for example "Classes 1–5").
+  studentStrength?: StudentGroup[];
   pinCode?: string;
   village?: string;
   // Village name in Hindi, for search names like सीएम स्कूल ऑफ एक्सीलेंस हिरणपुर.
@@ -113,6 +115,11 @@ export interface SchoolStory {
   history: Milestone[];
   objective: string;
   commitment: string;
+}
+
+export interface StudentGroup {
+  label: string;
+  classes: { cls: string; boys: number; girls: number }[];
 }
 
 export type School = SchoolBase & SchoolExtra;

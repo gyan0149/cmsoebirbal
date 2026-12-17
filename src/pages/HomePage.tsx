@@ -42,6 +42,7 @@ import {
   schoolAddress,
   schoolAddressHi,
   schoolLevel,
+  schoolStudentTotals,
 } from "../data/schools";
 import { useSchool, useSchoolPath } from "../schoolContext";
 import { useLang } from "../i18n";
@@ -192,6 +193,7 @@ function Banner() {
 
 function Highlights() {
   const school = useSchool();
+  const students = schoolStudentTotals(school);
   const { t } = useLang();
   const items = [
     {
@@ -214,6 +216,7 @@ function Highlights() {
     ...(school.totalTeachers
       ? [{ icon: "👩🏽‍🏫", label: t("Teachers", "शिक्षक"), value: String(school.totalTeachers) }]
       : []),
+    ...(students ? [{ icon: "🧑‍🎓", label: t("Students", "छात्र"), value: String(students.total) }] : []),
   ];
   return (
     <div className="relative mx-auto -mt-8 max-w-7xl px-4 md:-mt-12">
@@ -303,6 +306,7 @@ function MoreLink({ to, children }: { to: string; children: ReactNode }) {
 
 export function HomePage() {
   const school = useSchool();
+  const students = schoolStudentTotals(school);
   const to = useSchoolPath();
   const name = principalLabel(school);
   const { t, lang } = useLang();
@@ -435,6 +439,9 @@ export function HomePage() {
                   : []),
                 ...(school.totalTeachers
                   ? [{ label: t("Teachers", "शिक्षक"), value: school.totalTeachers }]
+                  : []),
+                ...(students
+                  ? [{ label: t("Students", "छात्र"), value: t(`${students.total} (${students.boys} boys, ${students.girls} girls)`, `${students.total} (${students.boys} छात्र, ${students.girls} छात्राएँ)`) }]
                   : []),
                 { label: t("Principal / HM", "प्रधानाध्यापक"), value: name },
               ]}

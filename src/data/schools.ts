@@ -13,6 +13,14 @@ const EXTRAS: Record<string, SchoolExtra> = {
   "20011900801": {
     established: 1957,
     totalTeachers: 32,
+    // Students on roll (source: school's students report, Dec 2026).
+    studentStrength: [
+      { label: "Classes 1–5", classes: [{ cls: "1", boys: 9, girls: 8 }, { cls: "2", boys: 26, girls: 17 }, { cls: "3", boys: 22, girls: 18 }, { cls: "4", boys: 12, girls: 22 }, { cls: "5", boys: 24, girls: 29 }] },
+      { label: "Classes 6–8", classes: [{ cls: "6", boys: 46, girls: 34 }, { cls: "7", boys: 42, girls: 40 }, { cls: "8", boys: 48, girls: 34 }] },
+      { label: "Classes 9–10", classes: [{ cls: "9", boys: 97, girls: 102 }, { cls: "10", boys: 119, girls: 105 }] },
+      { label: "Class 11", classes: [{ cls: "11 Arts", boys: 82, girls: 125 }, { cls: "11 Science", boys: 26, girls: 29 }, { cls: "11 Commerce", boys: 5, girls: 0 }] },
+      { label: "Class 12", classes: [{ cls: "12 Arts", boys: 43, girls: 82 }, { cls: "12 Science", boys: 27, girls: 34 }, { cls: "12 Commerce", boys: 4, girls: 3 }] },
+    ],
     pinCode: "822114",
     village: "Birbal",
     villageHi: "बीरबल",
@@ -112,6 +120,17 @@ export function mapEmbedUrl(s: School): string {
 
 export function mapLink(s: School): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery(s))}`;
+}
+
+// Boys, girls and total for a list of classes.
+export function studentTotals(classes: { boys: number; girls: number }[]) {
+  const boys = classes.reduce((n, c) => n + c.boys, 0);
+  const girls = classes.reduce((n, c) => n + c.girls, 0);
+  return { boys, girls, total: boys + girls };
+}
+
+export function schoolStudentTotals(s: School) {
+  return s.studentStrength ? studentTotals(s.studentStrength.flatMap((g) => g.classes)) : undefined;
 }
 
 export function imageUrl(file: string): string {

@@ -3,11 +3,13 @@ import { SchoolPageHeader } from "../components/SchoolPageHeader";
 import { DistanceList, SchoolPhotoFigure } from "../components/SchoolStory";
 import { ComingSoonNote, InfoGrid, PageBody, Section } from "../components/ui";
 import { STREAMS, welfareSchemes } from "../data/common";
-import { classesLabel, principalLabel, schoolAddress } from "../data/schools";
+import { classesLabel, principalLabel, schoolAddress, schoolStudentTotals } from "../data/schools";
+import { StudentStrengthTable } from "../components/StudentStrengthTable";
 import { useSchool } from "../schoolContext";
 
 export function SchoolInfoPage() {
   const school = useSchool();
+  const students = schoolStudentTotals(school);
   return (
     <>
       <SchoolPageHeader title="School Information" subtitle="School profile" />
@@ -54,9 +56,27 @@ export function SchoolInfoPage() {
             )}
           </Section>
           <Section title="Student & Faculty Information">
-            <ComingSoonNote text="Class-wise student strength and teacher details will be added here." />
+            {students ? (
+              <InfoGrid
+                single
+                items={[
+                  { label: "Total students", value: students.total },
+                  { label: "Boys", value: students.boys },
+                  { label: "Girls", value: students.girls },
+                  ...(school.totalTeachers ? [{ label: "Teachers", value: school.totalTeachers }] : []),
+                ]}
+              />
+            ) : (
+              <ComingSoonNote text="Class-wise student strength and teacher details will be added here." />
+            )}
           </Section>
         </div>
+
+        {students && (
+          <Section title="Class-wise Students" id="students">
+            <StudentStrengthTable />
+          </Section>
+        )}
 
         {school.story && (
           <Section title="How to Reach">

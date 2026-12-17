@@ -15,6 +15,7 @@ const EXTRAS: Record<string, SchoolExtra> = {
     totalTeachers: 32,
     pinCode: "822114",
     village: "Birbal",
+    villageHi: "बीरबल",
     // Birbal village centre on Google Maps.
     coords: { lat: 24.2070318, lng: 83.418992 },
     bannerPhoto: "birbal/gate.jpg",
